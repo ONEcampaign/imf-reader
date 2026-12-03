@@ -94,9 +94,8 @@ documentation.
 ## Documentation
 
 Full documentation lives at [docs.one.org/tools/imf-reader](https://docs.one.org/tools/imf-reader/).
-Start with [Why imf-reader](https://docs.one.org/tools/imf-reader/why-imf-reader/) for the
-motivation, [Getting started](https://docs.one.org/tools/imf-reader/getting-started/) for a
-first walkthrough, and the [WEO](https://docs.one.org/tools/imf-reader/weo/) and
+Start with [Getting started](https://docs.one.org/tools/imf-reader/getting-started/) for a
+first walkthrough, then the [WEO](https://docs.one.org/tools/imf-reader/weo/) and
 [SDR](https://docs.one.org/tools/imf-reader/sdr/) guides for dataset-specific detail.
 
 ## Contributing
