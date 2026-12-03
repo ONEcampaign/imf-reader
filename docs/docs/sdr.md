@@ -104,10 +104,9 @@ from imf_reader import cache
 cache.clear_cache(scope="sdr")
 ```
 
-`sdr.clear_cache()` still works. It emits a `DeprecationWarning` and is removed in 3.0. See [Caching](caching.md) for the rest of the cache API.
+`sdr.clear_cache()` still works. It emits a `DeprecationWarning` and is removed in 3.0. See [Cache](getting-started.md#cache) for the rest of the cache API.
 
 ## Next steps
 
-- [Caching](caching.md) - cache locations, TTLs, and the full `cache` API
+- [Getting started](getting-started.md#cache) - cache location, clearing, and the `cache` API
 - [World Economic Outlook](weo.md) - the package's other data source, with its own date-argument order
-- [Why imf-reader](why-imf-reader.md) - why the package parses web pages instead of calling an API
