@@ -21,14 +21,16 @@ structure or file formats. Please report any issues you encounter.
 
 ## Installation
 
-```bash
-pip install imf-reader
-```
-
-Or with uv:
+Add imf-reader to a uv project. `uv add` runs inside a project, so run `uv init` first in a new folder:
 
 ```bash
 uv add imf-reader
+```
+
+Or with pip:
+
+```bash
+pip install imf-reader
 ```
 
 Or from conda-forge:
