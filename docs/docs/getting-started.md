@@ -6,7 +6,7 @@ description: Install imf-reader, fetch and filter a WEO release, check which rel
 
 ## Install
 
-Install from PyPI with uv:
+Add imf-reader to a uv project. `uv add` runs inside a project, so run `uv init` first in a new folder:
 
 ```bash
 uv add imf-reader
