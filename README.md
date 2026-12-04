@@ -22,13 +22,13 @@ structure or file formats. Please report any issues you encounter.
 ## Installation
 
 ```bash
-pip install imf-reader
+uv add imf-reader
 ```
 
-Or with uv:
+Or with pip:
 
 ```bash
-uv add imf-reader
+pip install imf-reader
 ```
 
 Or from conda-forge:

@@ -6,16 +6,16 @@ description: Install imf-reader, fetch and filter a WEO release, check which rel
 
 ## Install
 
-Install from PyPI with pip:
-
-```bash
-pip install imf-reader
-```
-
-Or with uv:
+Install from PyPI with uv:
 
 ```bash
 uv add imf-reader
+```
+
+Or with pip:
+
+```bash
+pip install imf-reader
 ```
 
 The package is also on conda-forge:
