@@ -148,7 +148,7 @@ The 16 columns below share names and order on both source paths (the API and the
 | `UNIT_CODE`           | string         | Unit code, e.g. `USD`                                                                                                                                                                                                                                                                                                                                                                           |
 | `CONCEPT_CODE`        | string         | Indicator code, e.g. `NGDP_RPCH`                                                                                                                                                                                                                                                                                                                                                                |
 | `REF_AREA_CODE`       | string         | ISO3 (`NGA`) or `G`-prefixed aggregate (`G001`)                                                                                                                                                                                                                                                                                                                                                 |
-| `REF_AREA_IMF_CODE`   | Int64          | Legacy numeric IMF area code. Null where none exists. Removed in 3.0                                                                                                                                                                                                                                                                                                                            |
+ `REF_AREA_IMF_CODE`   | Int64          | Legacy numeric IMF area code. Null where none exists. To be removed in 3.0 (unreleased)|
 | `FREQ_CODE`           | string         | Frequency code, e.g. `A`                                                                                                                                                                                                                                                                                                                                                                        |
 | `LASTACTUALDATE`      | Int64          | Last year of actual (non-forecast) data. From `LATEST_ACTUAL_ANNUAL_DATA` on the API path (fiscal-year forms like `FY2023/24` are collapsed to their leading year, `2023`, a one-way, lossy mapping that discards the fiscal-year distinction. Read `START_END_MONTHS_OF_REPORTING_YEAR` from the IMF API directly for that detail), the XML series attribute of the same name on the bulk path |
 | `SCALE_CODE`          | Int64          | Multiplier, e.g. `1000000000`                                                                                                                                                                                                                                                                                                                                                                   |
@@ -298,10 +298,10 @@ from imf_reader.config import DataflowDiscoveryError, NoDataError, VersionNotAva
 
 ## Clearing the cache
 
-`weo.clear_cache()` works but is deprecated. It emits a `DeprecationWarning` and is removed in 3.0. Use `cache.clear_cache(scope="weo")` instead. See [Caching](caching.md) for the full cache model.
+`weo.clear_cache()` works but is deprecated. It emits a `DeprecationWarning` and is removed in 3.0. Use `cache.clear_cache(scope="weo")` instead. See [Cache](getting-started.md#cache) for the cache location and scopes.
 
 ## Next steps
 
 - [WEO coverage and known issues](weo-coverage.md) - the permanent quirks in the underlying data and how this package handles them
-- [Caching](caching.md) - how WEO releases and version mappings are cached, and how to clear or relocate the cache
+- [Getting started](getting-started.md#cache) - how to clear or relocate the cache
 - [Special Drawing Rights](sdr.md) - the other IMF dataset this package reads, with its own date-order convention

@@ -139,5 +139,4 @@ The column exists to give code still keyed on the numeric code a one-line migrat
 ## Next steps
 
 - [World Economic Outlook](weo.md) - fetch releases, filter the frame, and look up the full column reference
-- [Caching](caching.md) - how corrupt-release detection interacts with the disk cache
 - [Special Drawing Rights](sdr.md) - the other IMF dataset this package reads

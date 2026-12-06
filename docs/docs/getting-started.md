@@ -157,9 +157,12 @@ Use `logging.DEBUG` for more detail, such as the lookup of the latest SDR month.
 
 WEO bulk downloads log their "Fetching" line through the caching library, under the `readerkit` logger, so set `logging.getLogger("readerkit").setLevel(logging.INFO)` as well to see it.
 
+## Cache
+
+`imf-reader` caches results on disk across restarts, so repeated calls skip the IMF. WEO and SDR entries last seven days, and the WEO version mapping lasts an hour. The cache sits under `readerkit/v1/imf-reader/<version>/` in the user cache directory, and `cache.get_cache_dir()` returns the path (`from imf_reader import cache`). To move the cache, set `IMF_READER_CACHE_DIR` before the first call or use `cache.set_cache_dir(path)`. `cache.clear_cache()` empties the cache. Pass `scope="weo"`, `"sdr"`, or `"http"` to clear only WEO data, SDR data, or raw HTTP responses. Editable and git-pinned installs keep the same version and directory as the code changes, so clear the cache after pulling updates.
+
 ## Next steps
 
 - [World Economic Outlook](weo.md) - the full WEO reference, including indicator lookup and
   known data quirks
 - [Special Drawing Rights](sdr.md) - the full SDR reference, including interest rates
-- [Caching](caching.md) - cache location, clearing, and disabling

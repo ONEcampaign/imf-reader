@@ -22,6 +22,8 @@ and get back a typed DataFrame, regardless of which IMF system the numbers live 
 - Caches results to disk, so fresh cached data keeps working while the IMF is down, until each entry's TTL expires
 - Returns typed pandas DataFrames throughout
 
+Data pipelines at the [Development Finance Observatory](https://developmentfinance.org) read the IMF World Economic Outlook through `imf-reader`.
+
 ## Quick example
 
 ```python
@@ -42,7 +44,5 @@ print(df.head(3))
 
 ## Next steps
 
-- [Why imf-reader](why-imf-reader.md) - the rationale behind the package and how it compares to
-  the alternatives
 - [Getting started](getting-started.md) - install the package and run a WEO and an SDR query
 - [World Economic Outlook](weo.md) - the full WEO reference, including filtering and coverage
