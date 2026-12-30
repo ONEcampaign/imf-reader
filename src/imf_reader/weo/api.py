@@ -2,7 +2,7 @@
 
 import re
 from datetime import timedelta
-from io import StringIO
+from io import BytesIO
 from typing import Literal, NamedTuple
 
 import pandas as pd
@@ -121,7 +121,8 @@ def _probe_publication_date(dataflow_id: str, api_version: str) -> Version:
         "?attributes=dataset&lastNObservations=1"
     )
     response = make_get_request(url, headers={"Accept": "text/csv"})
-    probe_df = pd.read_csv(StringIO(response.text))
+    # WEO serves UTF-8 CSV without a charset, so response.text can use Latin-1.
+    probe_df = pd.read_csv(BytesIO(response.content), encoding="utf-8")
 
     if probe_df.empty or "PUBLICATION_DATE" not in probe_df.columns:
         raise ValueError(
@@ -448,7 +449,8 @@ def _fetch_series_metadata(ref: FlowRef, schema: str = _SIDECAR_SCHEMA) -> pd.Da
         url, headers={"Accept": "text/csv"}, use_http_cache=False
     )
     df = pd.read_csv(
-        StringIO(response.text),
+        BytesIO(response.content),
+        encoding="utf-8",
         low_memory=False,
         dtype="string",
         keep_default_na=False,
@@ -817,7 +819,7 @@ def _get_weo_data_cached(version: Version, ref: FlowRef) -> pd.DataFrame:
         url, headers={"Accept": "text/csv"}, use_http_cache=False
     )
 
-    df = pd.read_csv(StringIO(response.text), low_memory=False)
+    df = pd.read_csv(BytesIO(response.content), encoding="utf-8", low_memory=False)
     return _align_schema(df)
 
 

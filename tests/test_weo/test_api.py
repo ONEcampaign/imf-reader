@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 
 import pandas as pd
 import pytest
+import requests
 from readerkit import cache_key_for_call
 
 from imf_reader.config import DataflowDiscoveryError, VersionNotAvailableError
@@ -14,11 +15,11 @@ from imf_reader.weo.scraper import KNOWN_CORRUPT_RELEASES, SDMX_RELEASES
 
 
 class _MockResponse:
-    """Minimal stand-in for requests.Response: only .json() and .text are used."""
+    """Minimal stand-in for requests.Response: only .json() and .content are used."""
 
     def __init__(self, *, json_data=None, text=""):
         self._json_data = json_data
-        self.text = text
+        self.content = text.encode("utf-8")
 
     def json(self):
         return self._json_data
@@ -427,6 +428,23 @@ class TestGetWeoDataCachedKeyIncludesFlowRef:
 
         with pytest.raises(VersionNotAvailableError):
             api.get_weo_data(("October", 2025))
+
+
+def test_series_metadata_decodes_utf8_without_a_charset(cache_disabled):
+    """Requests defaults text/csv to Latin-1 when the server omits charset."""
+    response = requests.Response()
+    response.headers["Content-Type"] = "text/csv"
+    response.encoding = requests.utils.get_encoding_from_headers(response.headers)
+    response._content = (
+        "COUNTRY,INDICATOR,FREQUENCY,PRIMARY_DOMESTIC_CURRENCY,METHODOLOGY_NOTES\n"
+        "NIC,NGDP,A,Nicaraguan córdoba,Precios de producción\n"
+    ).encode()
+
+    with patch("imf_reader.weo.api.make_get_request", return_value=response):
+        meta = api._fetch_series_metadata(FlowRef("WEO", "9.0.0"))
+
+    assert meta.loc[0, "PRIMARY_DOMESTIC_CURRENCY"] == "Nicaraguan córdoba"
+    assert meta.loc[0, "METHODOLOGY_NOTES"] == "Precios de producción"
 
 
 class TestFetchSeriesMetadata:
