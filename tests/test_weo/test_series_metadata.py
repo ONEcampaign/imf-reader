@@ -621,7 +621,7 @@ class TestNaLikeLiteralsPreservedVerbatimButNormalisedInNotes:
         genuinely empty cell. Also covers BASIS_OF_PROJECTIONS, a
         metadata-frame-only column (not in _SIDECAR_RAW_COLUMNS), so it is
         never touched by fetch_data's own NOTES normalisation."""
-        response = Mock(text=self._SIDECAR_CSV)
+        response = Mock(content=self._SIDECAR_CSV.encode("utf-8"))
         with patch("imf_reader.weo.api.make_get_request", return_value=response):
             meta = api._fetch_series_metadata(FlowRef("WEO", "9.0.0"))
         meta = meta.set_index("COUNTRY")
@@ -682,7 +682,7 @@ class TestNaLikeLiteralsPreservedVerbatimButNormalisedInNotes:
             api, "_get_weo_data_cached", lambda version, ref: observations.copy()
         )
 
-        response = Mock(text=self._SIDECAR_CSV)
+        response = Mock(content=self._SIDECAR_CSV.encode("utf-8"))
         with patch("imf_reader.weo.api.make_get_request", return_value=response):
             merged = reader.fetch_data(version)
 
